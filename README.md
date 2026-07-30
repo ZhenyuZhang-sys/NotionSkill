@@ -1,14 +1,53 @@
 # CC-Skill
 
-个人 Claude Code skill 集合,打包成 plugin。目前覆盖 Notion 写作约定和 nvim 快捷键记录。
+个人 Claude Code skill 集合，打包成 plugin，方便在新机器上一次装齐。
 
-装上之后，Claude 往 Notion 写东西时会自动遵守这里定义的约定：标题怎么起、图标用什么、页面怎么挂、哪个编辑命令是安全的、Notion Markdown 有哪些坑。
+目前包含两个 sub skill：**Notion 写作约定**（标题、图标、层级、安全编辑、Markdown 陷阱）和 **nvim 快捷键记忆卡**（从本机实际配置查证作答，按类别累积到 Notion）。
 
 ---
 
 ## 新机快速安装
 
-新机器上装齐这套只要两条命令,见下面「安装」。skill 全在这个仓库里,`git clone` 也能直接看。
+```
+/plugin marketplace add ZhenyuZhang-sys/CC-Skill
+/plugin install cc-skill@cc-skill-marketplace
+/reload-plugins
+```
+
+如果要用 Notion 相关功能，还得装官方 plugin —— 它提供 **Notion MCP server 连接**，没有它 Claude 连不上 Notion：
+
+```
+/plugin marketplace add makenotion/claude-code-notion-plugin
+/plugin install notion-workspace-plugin@notion-plugin-marketplace
+/reload-plugins
+```
+
+首次使用时 Notion MCP 会走一次 OAuth 授权，按提示在浏览器点同意即可。
+
+### 清理重复副本
+
+如果之前手动往 `~/.claude/skills/` 放过同名 skill，装完 plugin 后要删掉，否则同一个 skill 会加载两遍：
+
+```bash
+rm -rf ~/.claude/skills/notion-pages ~/.claude/skills/nvim-cheatsheet
+```
+
+### 验证
+
+```
+/plugin
+```
+
+应该能看到 `cc-skill` 是 enabled。
+
+---
+
+## 已有 sub skill
+
+| Skill | 覆盖内容 |
+|---|---|
+| `notion-pages` | Notion 页面的标题、图标、层级与链接、安全编辑命令、Notion-flavored Markdown 陷阱、技术笔记格式、中英文混排 |
+| `nvim-cheatsheet` | LazyVim 快捷键从本机安装查证作答，**按 leader 前缀分类**累积到 Notion「Nvim 速查表」，每条拆开讲字母含义帮助记忆 |
 
 ---
 
@@ -27,11 +66,11 @@ cc-skill                        ← plugin（"总的"）
         └── SKILL.md
 ```
 
-以后要加新 skill（不限于 Notion —— 比如 `nvim-cheatsheet` 就跟 Notion 无关），在 `skills/` 下新建目录即可，自动成为这个 plugin 的 sub skill。
+要加新 skill（不限于 Notion —— `nvim-cheatsheet` 就跟 Notion 无关），在 `skills/` 下新建目录放一个 `SKILL.md` 即可，自动成为这个 plugin 的 sub skill，记得同步更新上面的表格。
 
 ### 为什么不把 Notion 官方那 4 个 skill 也复制进来
 
-官方 plugin（`makenotion/claude-code-notion-plugin`）提供 `notion-knowledge-capture`、`notion-research-documentation`、`notion-meeting-intelligence`、`notion-spec-to-implementation` 四个流程类 skill，外加 Notion MCP server 连接。
+官方 plugin 提供 `notion-knowledge-capture`、`notion-research-documentation`、`notion-meeting-intelligence`、`notion-spec-to-implementation` 四个流程类 skill。
 
 **不复制，而是并存 + 声明优先级**，理由：
 
@@ -41,49 +80,9 @@ cc-skill                        ← plugin（"总的"）
 
 ---
 
-## 安装
+## 优先级（Notion 相关工作）
 
-### 1. 装本 plugin
-
-```
-/plugin marketplace add ZhenyuZhang-sys/CC-Skill
-/plugin install cc-skill@cc-skill-marketplace
-/reload-plugins
-```
-
-### 2. 装 Notion 官方 plugin
-
-提供 Notion MCP server 连接（**必需**，没有它 Claude 连不上 Notion）和四个流程类 skill：
-
-```
-/plugin marketplace add makenotion/claude-code-notion-plugin
-/plugin install notion-workspace-plugin@notion-plugin-marketplace
-/reload-plugins
-```
-
-首次使用时 Notion MCP 会走一次 OAuth 授权，按提示在浏览器里点同意即可。
-
-### 3. 清理重复副本
-
-如果之前手动往 `~/.claude/skills/` 放过同名 skill，装完 plugin 后要删掉，否则会双重触发：
-
-```bash
-rm -rf ~/.claude/skills/notion-pages ~/.claude/skills/nvim-cheatsheet
-```
-
-### 4. 验证
-
-```
-/plugin
-```
-
-应该能看到 `cc-skill` 和 `notion-workspace-plugin` 都是 enabled。
-
----
-
-## 优先级
-
-`notion-pages` 声明了**最高优先级**，和官方 plugin 的 skill 分工如下：
+`notion-pages` 声明了**最高优先级**，和官方 plugin 的 skill 分工：
 
 | 本 plugin 说了算（不可协商） | 官方 plugin 说了算（本 plugin 没覆盖的） |
 |---|---|
@@ -100,16 +99,7 @@ rm -rf ~/.claude/skills/notion-pages ~/.claude/skills/nvim-cheatsheet
 2. **本 plugin 没说的，用官方 skill**
 3. **先满足本 plugin 的约束，再跑官方 skill 的流程**
 
-举例：官方 `knowledge-capture` 说"新页面要从 hub 页链进去，别变成孤儿页" —— 照做，但**链接形式**按本 plugin 第 3 节（引用用 `<mention-page>`，重新挂载用 `notion-move-pages`），**标题和图标**按第 1、2 节。
-
----
-
-## 已有 sub skill
-
-| Skill | 覆盖内容 |
-|---|---|
-| `notion-pages` | 标题、图标、层级与链接、安全编辑、Notion Markdown 陷阱、技术笔记格式、中英文混排 |
-| `nvim-cheatsheet` | LazyVim 快捷键从本机安装查证作答，**按类别**累积到 Notion「Nvim 速查表」，每条拆开讲字母含义帮助记忆 |
+举例：官方 `knowledge-capture` 说"新页面要从 hub 页链进去，别变成孤儿页" —— 照做，但**链接形式**按 `notion-pages` 第 3 节（引用用 `<mention-page>`，重新挂载用 `notion-move-pages`），**标题和图标**按第 1、2 节。
 
 ---
 
@@ -124,10 +114,10 @@ git commit -m "更新说明"
 git push
 ```
 
-使用方拉取更新：
+其它机器拉取更新：
 
 ```
-/plugin marketplace update notionskill
+/plugin marketplace update cc-skill-marketplace
 /reload-plugins
 ```
 
@@ -135,7 +125,7 @@ git push
 
 ## 本地开发
 
-不想每次都走 GitHub 的话，可以直接把本地目录加成 marketplace：
+不想每次都过 GitHub 的话，直接把本地目录加成 marketplace：
 
 ```
 /plugin marketplace add ~/CC-Skill
