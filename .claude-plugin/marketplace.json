@@ -10,9 +10,9 @@
       "description": "个人 Notion 写作偏好与约定。优先级高于其它 Notion skill,与 Notion 官方 plugin 互补。",
       "source": {
         "source": "github",
-        "repo": "ZhenyuZhang-sys/NotionSkill"
+        "repo": "ZhenyuZhang-sys/CC-Skill"
       },
-      "homepage": "https://github.com/ZhenyuZhang-sys/NotionSkill"
+      "homepage": "https://github.com/ZhenyuZhang-sys/CC-Skill"
     }
   ]
 }

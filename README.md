@@ -1,6 +1,6 @@
-# NotionSkill
+# CC-Skill
 
-个人 Notion 工作流定制，打包成 Claude Code plugin。
+个人 Claude Code skill 集合,打包成 plugin。目前覆盖 Notion 写作约定和 nvim 快捷键记录。
 
 装上之后，Claude 往 Notion 写东西时会自动遵守这里定义的约定：标题怎么起、图标用什么、页面怎么挂、哪个编辑命令是安全的、Notion Markdown 有哪些坑。
 
@@ -38,7 +38,7 @@ notion-skill-customize          ← plugin（"总的"）
 ### 1. 装本 plugin
 
 ```
-/plugin marketplace add ZhenyuZhang-sys/NotionSkill
+/plugin marketplace add ZhenyuZhang-sys/CC-Skill
 /plugin install notion-skill-customize@notionskill
 /reload-plugins
 ```
@@ -110,7 +110,7 @@ rm -rf ~/.claude/skills/notion-pages
 改完 `skills/*/SKILL.md` 之后：
 
 ```bash
-cd ~/NotionSkill
+cd ~/CC-Skill
 git add -A
 git commit -m "更新说明"
 git push
@@ -130,7 +130,7 @@ git push
 不想每次都走 GitHub 的话，可以直接把本地目录加成 marketplace：
 
 ```
-/plugin marketplace add ~/NotionSkill
+/plugin marketplace add ~/CC-Skill
 ```
 
 改完 `SKILL.md` 后 `/reload-plugins` 即可生效。
