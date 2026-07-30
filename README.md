@@ -101,7 +101,7 @@ rm -rf ~/.claude/skills/notion-pages
 | Skill | 覆盖内容 |
 |---|---|
 | `notion-pages` | 标题、图标、层级与链接、安全编辑、Notion Markdown 陷阱、技术笔记格式、中英文混排 |
-| `nvim-cheatsheet` | nvim 快捷键问题一律从本机实际安装提取作答，并累积记录到 Notion「Nvim 速查表」页 |
+| `nvim-cheatsheet` | nvim 快捷键问题从本机实际安装查证作答，并把**问过的**逐条累积到 Notion「Nvim 速查表」速查表格 |
 
 ---
 

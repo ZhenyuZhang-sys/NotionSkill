@@ -1,10 +1,10 @@
 ---
 name: nvim-cheatsheet
 description: |
-  Answer Neovim keybinding / config / session questions from the user's ACTUAL local
-  install, then record the answer into their Notion "Nvim 速查表" page so it accumulates
-  into a personal cheat sheet.
-  Use when: asked about a Neovim keybinding, "nvim 快捷键", how to do X in nvim, leader
+  The user forgets LazyVim keybindings and asks rather than looking them up. Answer from
+  their ACTUAL local install, then log the question + answer into their Notion "Nvim 速查表"
+  page so it accumulates into a record of what they personally keep forgetting.
+  Use when: asked about a Neovim keybinding, "nvim 快捷键", "怎么在 nvim 里做 X", leader
   key mappings, LazyVim defaults, session save/restore, plugin keymaps, or when the user
   says a shortcut isn't working.
 allowed-tools:
@@ -18,39 +18,47 @@ allowed-tools:
 
 # Nvim Cheatsheet
 
-Two jobs, always both: **answer accurately from the local install**, then **record it**.
+The user doesn't want a pre-built manual — plenty of those exist. They want **a record of
+the shortcuts they personally kept forgetting**, built up one question at a time.
+
+So every nvim keybinding question gets **two** outputs: the answer, and a log entry.
 
 ## Target page
 
 **Nvim 速查表** — `https://app.notion.com/p/3adc4bac311b8145a9f0e02d26858703`
-(page id `3adc4bac-311b-8145-a9f0-e02d26858703`, top-level page)
+(page id `3adc4bac-311b-8145-a9f0-e02d26858703`, top-level)
 
-Formatting of anything written there is governed by the **`notion-pages` skill** — that
-skill outranks this one on titles, icons, table syntax, and which update command is safe.
-This skill only decides *what* goes in and *where*.
+Structure:
+
+| Section | What goes there |
+|---|---|
+| `速查` | **One row per key**, newest first. The at-a-glance table — this is the point of the page. |
+| `详细记录` | A dated `###` entry per question, only when there's a gotcha or config worth keeping |
+| `怎么查没记录过的` | Static. Leave alone. |
+| `附:不靠 session…` | Static. Leave alone. |
+
+Formatting is governed by the **`notion-pages` skill**, which outranks this one. This skill
+only decides *what* gets logged and *where*.
 
 ## 1. Never answer from memory
 
-Generic Vim/LazyVim docs are frequently wrong for this user's setup. **Read the actual
-install before answering.** Their environment:
+Generic LazyVim docs are often wrong for this setup. **Read the actual install first.**
 
 | What | Where |
 |---|---|
-| Config | `~/.config/nvim/` (LazyVim, `lazyvim.json` + `lazy-lock.json`) |
-| Personal keymaps | `~/.config/nvim/lua/config/keymaps.lua` — **currently empty**, so defaults are unmodified |
+| Config | `~/.config/nvim/` (LazyVim) |
+| Personal keymaps | `~/.config/nvim/lua/config/keymaps.lua` — was empty as of 2026-07-30, **re-check every time** |
 | Personal plugin specs | `~/.config/nvim/lua/plugins/` |
 | LazyVim defaults | `~/.local/share/nvim/lazy/LazyVim/lua/lazyvim/config/keymaps.lua` |
-| Plugin keymaps | `~/.local/share/nvim/lazy/LazyVim/lua/lazyvim/plugins/*.lua` (`keys = {...}` blocks) |
-| Sessions | `~/.local/state/nvim/sessions/` — one file per directory, `/` encoded as `%` |
-| shada (marks/registers/oldfiles) | `~/.local/state/nvim/shada` |
-
-Useful extraction one-liners:
+| Plugin keymaps | `~/.local/share/nvim/lazy/LazyVim/lua/lazyvim/plugins/*.lua` (`keys = {…}`) |
+| Sessions | `~/.local/state/nvim/sessions/` — one file per dir, `/` encoded as `%` |
+| shada | `~/.local/state/nvim/shada` |
 
 ```bash
 # LazyVim default keymaps with descriptions
 grep -oP '"\S+".*desc = "[^"]+"' ~/.local/share/nvim/lazy/LazyVim/lua/lazyvim/config/keymaps.lua
 
-# leader-prefixed keys defined by plugin specs
+# leader keys defined by plugin specs
 cd ~/.local/share/nvim/lazy/LazyVim/lua/lazyvim/plugins && \
   grep -ohP '"<leader>\S*?"[^}]*?desc = "[^"]+"' *.lua lsp/*.lua
 
@@ -58,39 +66,47 @@ cd ~/.local/share/nvim/lazy/LazyVim/lua/lazyvim/plugins && \
 grep -o '"NAME[^"]*"' ~/.config/nvim/lazy-lock.json
 ```
 
-If the user has since added personal keymaps, **those win** over LazyVim defaults — check
-`lua/config/keymaps.lua` and `lua/plugins/` first every time; don't trust this file's claim
-that it's empty.
+Personal keymaps **win** over LazyVim defaults. Check `lua/config/keymaps.lua` and
+`lua/plugins/` before trusting anything else.
 
-## 2. Answer shape
+## 2. Answering
 
-- Lead with the **actual keys**, in a table. Keys in inline code: `` `<leader>qs` ``.
-- Say **where the binding comes from** (LazyVim default / plugin X / personal config) —
-  it tells the user whether they can safely rebind it.
-- Call out **gotchas that cause "it doesn't work"**. The big one so far: sessions are
-  stored per-directory, so you must `cd` back and launch bare `nvim` before `<leader>qs`.
-- If two mechanisms overlap (e.g. `persistence.nvim` *and* `vim-obsession` are both
-  installed), say so and give the "use A when…, use B when…" split.
+- Lead with the keys in a table. Keys in inline code: `` `<leader>qs` ``.
+- Say **where it comes from** (LazyVim default / plugin X / personal config) so they know
+  whether it's safe to rebind.
+- Call out the gotcha that makes it "not work". Those are the highest-value thing on the
+  whole page — e.g. sessions are per-directory, so `cd` back and launch bare `nvim` first.
+- Answer **only what was asked**. Don't dump adjacent categories they didn't ask about —
+  that's what turned this page into a manual the first time and had to be undone.
 
-## 3. Recording into Notion
+## 3. Logging
 
-After answering, append to the page. Pick the right existing section rather than piling
-everything at the end — current sections:
+**Always add a row to `速查`** — one row per key, newest at the top of the table:
 
-`Session` · `窗口 & 分屏` · `Buffer & Tab` · `编辑` · `LSP & 代码` ·
-`搜索 & 诊断 & 跳转` · `Git` · `终端 & 其他` · `没列出来的怎么查` ·
-`不靠 session 也能恢复的东西`
+| 按键 | 干什么 | 我当时问的 | 日期 |
+|---|---|---|---|
+| `` `<leader>qs` `` | 恢复**当前目录**的 session | nvim 退出之后怎么恢复 | 2026-07-30 |
 
-- Adding rows to an existing table → `update_content`, anchor on a **plain-text cell**
-  nearby (never on `<mention-page>`/`<page>` markup — it gets rewritten).
-- Whole new topic → `insert_content` at end with a new `##` section, then mention it here.
-- Keep the environment quote block at the top of the page accurate if nvim or LazyVim is
-  upgraded (it currently says Neovim `v0.12.0`).
+- 我当时问的 = the user's own phrasing, roughly. That's the column that makes it findable
+  later — they'll search their own words, not the official term.
+- Multiple keys from one question → one row each, `同上` in the 我当时问的 column.
+- Date in `YYYY-MM-DD`. Get it from the environment context, don't guess.
 
-Don't re-record something already on the page. `notion-fetch` it first if unsure.
+**Add a `详细记录` entry only if** there's a gotcha, a config snippet, or a
+two-mechanisms-overlap explanation worth keeping. A plain "which key is it" needs no
+detail entry — the 速查 row is enough. Heading format: `### YYYY-MM-DD · <问题原话>`.
+
+Editing notes:
+
+- Adding a table row → `update_content`, anchor on a **plain-text cell** near the insert
+  point. Never anchor on `<mention-page>`/`<page>` markup — Notion rewrites it.
+- New `详细记录` entry → anchor on the `## 详细记录` heading and insert right after it, so
+  newest is on top.
+- `notion-fetch` first if unsure whether something's already logged. Don't duplicate rows.
+- Keep the environment quote at the top accurate if nvim or LazyVim gets upgraded.
 
 ## 4. Scope
 
-This skill is for **keybindings, session/state, and "how do I do X in nvim"**. Writing new
-Lua config, debugging plugin load errors, or performance work isn't in scope — just do
-that normally, and only record the resulting keybinding if one came out of it.
+Keybindings, session/state, "how do I do X in nvim". Writing new Lua config, debugging
+plugin load failures, or perf work is normal work — do it, and only log a row if a
+keybinding came out of it.
