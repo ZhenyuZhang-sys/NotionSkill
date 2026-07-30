@@ -126,6 +126,31 @@ Fall back to emoji only when nothing in the built-in set fits, or the user asks 
   cross-links and for index/目录 lists. It never moves or deletes anything.
 - After a `notion-move-pages`, re-fetch the parent: the move appends a real `<page>` block,
   which may now sit next to a stale `<mention-page>` you added earlier. Clean up the dupe.
+
+### Navigation: no global home page
+
+**Do not create a top-level "首页" / home / index page** that aggregates everything.
+The user does not want one. Each hub page carries its own navigation instead, and
+independent topic trees stay as siblings at the workspace root.
+
+Every hub page (one with child pages) gets a **compact one-line jump row** at the very
+top of the body — right after the baseline quote block, before `<table_of_contents/>`:
+
+```
+## 子页面快速跳转
+
+<mention-page url="…">A</mention-page> · <mention-page url="…">B</mention-page> · <mention-page url="…">C</mention-page>
+
+---
+```
+
+- **One line, separated by `·`.** Not a numbered list, not one-line descriptions per entry
+  — those were explicitly rejected as too heavy.
+- **Top of the page**, so it's visible on the first screen without scrolling.
+- Yes, Notion also auto-renders child page cards at the *bottom*. That is not considered
+  duplication worth fixing — the top row is for jumping, the bottom cards are Notion's.
+- Notion MCP has **no delete-page tool**. If a page needs removing, say so and let the
+  user trash it in the UI; don't leave orphans silently.
 - When one page's content gets extracted into another, leave a `<mention-page>` pointer at
   the old spot so the two don't silently diverge.
 
