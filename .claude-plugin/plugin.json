@@ -1,0 +1,11 @@
+{
+  "name": "notion-skill-customize",
+  "version": "0.1.0",
+  "description": "个人 Notion 工作流定制:标题、图标、层级、安全编辑、Notion Markdown 陷阱。作为最高优先级约束层,与 Notion 官方 plugin 的流程类 skill 互补。",
+  "author": {
+    "name": "ZhenyuZhang-sys",
+    "url": "https://github.com/ZhenyuZhang-sys"
+  },
+  "repository": "https://github.com/ZhenyuZhang-sys/NotionSkill",
+  "license": "MIT"
+}
