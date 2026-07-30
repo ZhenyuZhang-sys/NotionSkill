@@ -1,13 +1,13 @@
 {
-  "name": "notionskill",
+  "name": "cc-skill-marketplace",
   "owner": {
     "name": "ZhenyuZhang-sys",
     "url": "https://github.com/ZhenyuZhang-sys"
   },
   "plugins": [
     {
-      "name": "notion-skill-customize",
-      "description": "个人 Notion 写作偏好与约定。优先级高于其它 Notion skill,与 Notion 官方 plugin 互补。",
+      "name": "cc-skill",
+      "description": "个人 Claude Code skill 集合:Notion 写作约定、nvim 快捷键记录。新机一键装齐。",
       "source": {
         "source": "github",
         "repo": "ZhenyuZhang-sys/CC-Skill"

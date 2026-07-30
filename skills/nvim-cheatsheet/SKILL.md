@@ -32,13 +32,22 @@ Structure:
 
 | Section | What goes there |
 |---|---|
-| `速查` | **One row per key**, newest first. The at-a-glance table — this is the point of the page. |
-| `详细记录` | A dated `###` entry per question, only when there's a gotcha or config worth keeping |
-| `怎么查没记录过的` | Static. Leave alone. |
+| `前缀速记` | The leader-group mnemonic table. Add a row only when a genuinely new prefix shows up. |
+| `<字母> — <group>(中文)` | **One section per leader prefix**, each holding a 组合键 / 拆开讲 table |
+| `怎么查还没记录过的` | Static. Leave alone. |
 | `附:不靠 session…` | Static. Leave alone. |
 
-Formatting is governed by the **`notion-pages` skill**, which outranks this one. This skill
+Formatting is governed by the **`notion-pages` skill`**, which outranks this one. This skill
 only decides *what* gets logged and *where*.
+
+### Organize by category, not by time
+
+Explicitly requested, after an earlier date-ordered version was rejected:
+
+- **Group by leader prefix.** Section heading format: `## q — quit / session(退出与会话)`.
+  New prefix → new `##` section, placed after `前缀速记`, alphabetical-ish by usefulness.
+- **No date column. No "我当时问的" column.** Both were tried and removed.
+- Exactly **two columns**: `组合键` and `拆开讲`.
 
 ## 1. Never answer from memory
 
@@ -79,30 +88,39 @@ Personal keymaps **win** over LazyVim defaults. Check `lua/config/keymaps.lua` a
 - Answer **only what was asked**. Don't dump adjacent categories they didn't ask about —
   that's what turned this page into a manual the first time and had to be undone.
 
-## 3. Logging
+## 3. Logging — the 拆开讲 column is the whole point
 
-**Always add a row to `速查`** — one row per key, newest at the top of the table:
+The user's goal is **memorization**, not lookup. So every row must decompose the key into
+its mnemonic parts, one character at a time:
 
-| 按键 | 干什么 | 我当时问的 | 日期 |
-|---|---|---|---|
-| `` `<leader>qs` `` | 恢复**当前目录**的 session | nvim 退出之后怎么恢复 | 2026-07-30 |
+| 组合键 | 拆开讲 |
+|---|---|
+| `` `<leader>qs` `` | `q` quit/session 组 + `s` = **s**ession → 恢复**当前目录**的 session |
+| `` `<leader>qS` `` | `q` + `S` = **S**elect(大写=变体)→ 列出所有 session 让你挑一个 |
 
-- 我当时问的 = the user's own phrasing, roughly. That's the column that makes it findable
-  later — they'll search their own words, not the official term.
-- Multiple keys from one question → one row each, `同上` in the 我当时问的 column.
-- Date in `YYYY-MM-DD`. Get it from the environment context, don't guess.
+Rules for that column:
 
-**Add a `详细记录` entry only if** there's a gotcha, a config snippet, or a
-two-mechanisms-overlap explanation worth keeping. A plain "which key is it" needs no
-detail entry — the 速查 row is enough. Heading format: `### YYYY-MM-DD · <问题原话>`.
+1. **Name what each character stands for**, bolding the letter inside the English word:
+   `` `l` = **l**ast ``. If a character has no mnemonic, say so rather than inventing one.
+2. **Get the prefix's official label from LazyVim**, never guess:
+   ```bash
+   grep -oP '\{\s*"<leader>\w",\s*group = "[^"]+"' \
+     ~/.local/share/nvim/lazy/LazyVim/lua/lazyvim/plugins/*.lua
+   ```
+   Confirmed so far: `c`=code `d`=debug `f`=file/find `g`=git `q`=quit/session
+   `s`=search `u`=ui `x`=diagnostics/quickfix; plus `b`=buffer `w`=windows `<tab>`=tabs.
+3. **Uppercase = variant of the lowercase one.** Say which lowercase key it varies.
+4. End with `→ <一句话实际效果>`.
+
+A gotcha, config snippet, or "two plugins overlap" explanation goes in a `###` subsection
+**under its category section** — not in a separate dated log.
 
 Editing notes:
 
-- Adding a table row → `update_content`, anchor on a **plain-text cell** near the insert
-  point. Never anchor on `<mention-page>`/`<page>` markup — Notion rewrites it.
-- New `详细记录` entry → anchor on the `## 详细记录` heading and insert right after it, so
-  newest is on top.
-- `notion-fetch` first if unsure whether something's already logged. Don't duplicate rows.
+- Adding a row → `update_content`, anchor on a **plain-text cell** near the insert point.
+  Never anchor on `<mention-page>`/`<page>` markup — Notion rewrites it.
+- New category → `insert_content`, or anchor on `## 怎么查还没记录过的` and insert before it.
+- `notion-fetch` first if unsure whether a key is already logged. Don't duplicate rows.
 - Keep the environment quote at the top accurate if nvim or LazyVim gets upgraded.
 
 ## 4. Scope

@@ -1,7 +1,7 @@
 {
-  "name": "notion-skill-customize",
+  "name": "cc-skill",
   "version": "0.1.0",
-  "description": "个人 Notion 工作流定制:标题、图标、层级、安全编辑、Notion Markdown 陷阱。作为最高优先级约束层,与 Notion 官方 plugin 的流程类 skill 互补。",
+  "description": "个人 Claude Code skill 集合。notion-pages 定义 Notion 写作约定(最高优先级),nvim-cheatsheet 累积 LazyVim 快捷键记忆卡。",
   "author": {
     "name": "ZhenyuZhang-sys",
     "url": "https://github.com/ZhenyuZhang-sys"

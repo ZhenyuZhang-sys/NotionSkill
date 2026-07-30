@@ -6,6 +6,12 @@
 
 ---
 
+## 新机快速安装
+
+新机器上装齐这套只要两条命令,见下面「安装」。skill 全在这个仓库里,`git clone` 也能直接看。
+
+---
+
 ## 架构：为什么是 plugin 而不是"父 skill"
 
 Claude Code **没有**"父 skill / 子 skill"的层级机制 —— skill 是扁平的，每个就是一个 `SKILL.md`。
@@ -13,13 +19,15 @@ Claude Code **没有**"父 skill / 子 skill"的层级机制 —— skill 是扁
 真正能当"总容器"的是 **plugin**：一个 plugin 可以打包任意多个 skill。所以这个仓库的结构是：
 
 ```
-notion-skill-customize          ← plugin（"总的"）
+cc-skill                        ← plugin（"总的"）
 └── skills/
-    └── notion-pages/           ← sub skill
+    ├── notion-pages/           ← sub skill
+    │   └── SKILL.md
+    └── nvim-cheatsheet/        ← sub skill
         └── SKILL.md
 ```
 
-以后要加新的偏好（比如 `notion-database` / `notion-templates`），在 `skills/` 下新建目录即可，自动成为这个 plugin 的 sub skill。
+以后要加新 skill（不限于 Notion —— 比如 `nvim-cheatsheet` 就跟 Notion 无关），在 `skills/` 下新建目录即可，自动成为这个 plugin 的 sub skill。
 
 ### 为什么不把 Notion 官方那 4 个 skill 也复制进来
 
@@ -39,7 +47,7 @@ notion-skill-customize          ← plugin（"总的"）
 
 ```
 /plugin marketplace add ZhenyuZhang-sys/CC-Skill
-/plugin install notion-skill-customize@notionskill
+/plugin install cc-skill@cc-skill-marketplace
 /reload-plugins
 ```
 
@@ -60,7 +68,7 @@ notion-skill-customize          ← plugin（"总的"）
 如果之前手动往 `~/.claude/skills/` 放过同名 skill，装完 plugin 后要删掉，否则会双重触发：
 
 ```bash
-rm -rf ~/.claude/skills/notion-pages
+rm -rf ~/.claude/skills/notion-pages ~/.claude/skills/nvim-cheatsheet
 ```
 
 ### 4. 验证
@@ -69,7 +77,7 @@ rm -rf ~/.claude/skills/notion-pages
 /plugin
 ```
 
-应该能看到 `notion-skill-customize` 和 `notion-workspace-plugin` 都是 enabled。
+应该能看到 `cc-skill` 和 `notion-workspace-plugin` 都是 enabled。
 
 ---
 
@@ -101,7 +109,7 @@ rm -rf ~/.claude/skills/notion-pages
 | Skill | 覆盖内容 |
 |---|---|
 | `notion-pages` | 标题、图标、层级与链接、安全编辑、Notion Markdown 陷阱、技术笔记格式、中英文混排 |
-| `nvim-cheatsheet` | nvim 快捷键问题从本机实际安装查证作答，并把**问过的**逐条累积到 Notion「Nvim 速查表」速查表格 |
+| `nvim-cheatsheet` | LazyVim 快捷键从本机安装查证作答，**按类别**累积到 Notion「Nvim 速查表」，每条拆开讲字母含义帮助记忆 |
 
 ---
 
